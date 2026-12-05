@@ -6,7 +6,7 @@ import {
   SiShadcnui, SiHtml5, SiCss, SiClerk, SiJsonwebtokens, SiMongoose, SiAppwrite, SiSanity, SiGooglegemini, SiVite, SiNetlify,
 } from 'react-icons/si'
 import { FaAws, FaJava } from 'react-icons/fa6'
-import { Braces, Brain, Cpu, KeyRound, Network, Sparkles } from 'lucide-react'
+import { AudioLines, Braces, Brain, Cpu, KeyRound, Network, Sparkles } from 'lucide-react'
 
 type TechMeta = { icon: IconType | typeof Braces; color: string }
 
@@ -58,6 +58,7 @@ export const tech: Record<string, TechMeta> = {
   Sanity: { icon: SiSanity, color: '#F03E2F' },
   Gemini: { icon: SiGooglegemini, color: '#8E75B2' },
   OpenAI: { icon: Sparkles, color: '#10A37F' },
+  'Sarvam AI': { icon: AudioLines, color: '#F97316' },
   Vite: { icon: SiVite, color: '#646CFF' },
   Netlify: { icon: SiNetlify, color: '#00C7B7' },
 }

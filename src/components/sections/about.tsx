@@ -15,7 +15,7 @@ export function About() {
         index="01"
         eyebrow="About me"
         title="Engineering with curiosity and craft."
-        subtitle="A little about who I am, how I work, and what I'm into right now."
+        subtitle="A peek behind the screen: what I build, how I think, and what keeps me curious."
       />
 
       <div className="grid auto-rows-auto grid-cols-1 gap-4 md:grid-cols-6">
@@ -42,7 +42,7 @@ export function About() {
               ))}
             </div>
             <div className="mt-7 flex flex-wrap gap-2">
-              {['Clean architecture', 'Pixel-perfect UI', 'Performance', 'Accessibility', 'Team player'].map((t, i) => (
+              {['Systems that scale', 'Pixel-obsessed', 'Milliseconds matter', 'Built for everyone', 'Better together'].map((t, i) => (
                 <motion.span
                   key={t}
                   initial={{ opacity: 0, scale: 0.8 }}

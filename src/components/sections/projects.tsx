@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { ArrowUpRight, Bot, FolderGit2, ShoppingBag, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Bot, FolderGit2, Phone, ShoppingBag, Sparkles } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
 import { Section, SectionHeading, Reveal } from '../ui/section'
 import { SpotlightCard, TiltCard } from '../ui/cards'
@@ -96,6 +96,19 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
             <div>
               <h3 className="font-display text-2xl font-semibold">{p.name}</h3>
               <p className="mt-1 text-sm text-accent">{p.tagline}</p>
+              {(p.badge || p.status) && (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {p.badge && (
+                    <span className="rounded-full border border-line bg-bg/70 px-2.5 py-0.5 font-mono text-[11px] text-muted">{p.badge}</span>
+                  )}
+                  {p.status && (
+                    <span className="flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-600 dark:text-amber-400">
+                      <span className="size-1.5 rounded-full bg-current" />
+                      {p.status}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
             <div className="flex shrink-0 gap-2">
               {p.github && (
@@ -191,7 +204,47 @@ function Preview({ kind, palette }: { kind: Project['kind']; palette: [string, s
   if (kind === 'dashboard') return <DashboardPreview palette={palette} />
   if (kind === 'landing') return <LandingPreview palette={palette} />
   if (kind === 'bento') return <BentoPreview palette={palette} />
+  if (kind === 'voice') return <VoicePreview palette={palette} />
   return <AiPreview palette={palette} />
+}
+
+/** A live phone call: pulsing caller avatar, call timer and a talking waveform. */
+function VoicePreview({ palette }: { palette: [string, string] }) {
+  const bars = [30, 55, 80, 45, 95, 60, 75, 40, 85, 50, 65, 35, 70, 45]
+  return (
+    <div className="flex flex-col items-center p-4">
+      <div className="relative mt-1 grid size-12 place-items-center">
+        {[0, 1].map((i) => (
+          <motion.span
+            key={i}
+            className="absolute inset-0 rounded-full"
+            style={{ background: palette[0] }}
+            animate={{ scale: [1, 1.8], opacity: [0.5, 0] }}
+            transition={{ duration: 2, repeat: Infinity, delay: i, ease: 'easeOut' }}
+          />
+        ))}
+        <span
+          className="relative grid size-12 place-items-center rounded-full text-white"
+          style={{ background: `linear-gradient(135deg, ${palette[0]}, ${palette[1]})` }}
+        >
+          <Phone className="size-5" />
+        </span>
+      </div>
+      <div className="mt-3 h-1.5 w-20 rounded-full bg-white/50" />
+      <span className="mt-1.5 font-mono text-[10px] text-white/70">AI agent · on call</span>
+      <div className="mt-3 flex h-10 items-center gap-1">
+        {bars.map((h, i) => (
+          <motion.span
+            key={i}
+            className="w-1.5 rounded-full"
+            style={{ background: i % 2 ? palette[1] : 'rgba(255,255,255,0.8)' }}
+            animate={{ height: [`${h * 0.25}%`, `${h}%`, `${h * 0.4}%`, `${h * 0.25}%`] }}
+            transition={{ duration: 1.2 + (i % 4) * 0.2, repeat: Infinity, ease: 'easeInOut', delay: i * 0.06 }}
+          />
+        ))}
+      </div>
+    </div>
+  )
 }
 
 function EditorPreview({ palette }: { palette: [string, string] }) {

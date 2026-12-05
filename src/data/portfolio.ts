@@ -30,15 +30,15 @@ export type Stat = { value: number; suffix: string; label: string; decimals?: nu
 
 export const about = {
   paragraphs: [
-    "I'm a Computer Science graduate and full stack developer who loves turning ideas into polished, production-ready products. I care about the details: clean architecture, thoughtful UX, and code that the next engineer will enjoy reading.",
-    'On the frontend I work with React, Next.js, TypeScript and Tailwind CSS; on the backend I build with Node.js, Express and Next.js APIs on MongoDB and MySQL, and I enjoy weaving AI (Gemini, OpenAI) into real products.',
+    'Every great product starts with a simple idea and the curiosity to see where it goes. I love turning a blank screen into something that feels effortless, thoughtful and genuinely useful.',
+    "I craft interfaces with React and Next.js and build the logic behind them with Node.js and databases, because the little details matter most. Lately I'm exploring how Gemini and OpenAI can make everyday tech a little smarter and more human.",
   ],
   stats: [
     { value: 15, suffix: '+', label: 'Projects built' },
     { value: 9.2, suffix: '', label: 'B.Tech CGPA', decimals: 1 },
     { value: 20, suffix: '+', label: 'Technologies' },
   ] as Stat[],
-  currently: ['Working as a Full Stack Developer', 'Building AI-powered products', 'Learning system design deeply'],
+  currently: ['Working as a Full Stack Developer', 'Building AI-powered products', 'Diving deeper into system design and scalable architecture'],
 }
 
 export type SkillGroup = { title: string; blurb: string; items: string[] }
@@ -83,7 +83,8 @@ export const experience: Experience[] = [
     company: 'IT Company', // TODO: company name
     description: 'Building and maintaining full stack web applications end to end, from interface to API to database.',
     highlights: [
-      // TODO: 2–4 lines about what you built and its impact, e.g.
+      'Building an AI voice agent with Sarvam AI, Gemini and a GPT voice agent that places and handles customer calls for order confirmations, bookings and outbound campaigns',
+      // TODO: 1–3 more lines about what you built and its impact, e.g.
       // 'Built an order-management dashboard used daily by the ops team',
     ],
     stack: [], // TODO: e.g. ['Next.js', 'TypeScript', 'Node.js', 'MongoDB']
@@ -128,11 +129,40 @@ export type Project = {
   live?: string
   /** Two colours used to paint the project's animated preview. */
   palette: [string, string]
-  kind: 'editor' | 'shop' | 'dashboard' | 'ai' | 'landing' | 'bento'
+  kind: 'editor' | 'shop' | 'dashboard' | 'ai' | 'landing' | 'bento' | 'voice'
   featured?: boolean
+  /** Small label under the tagline, e.g. 'University project'. */
+  badge?: string
+  /** Optional status note, e.g. 'Not hosted yet' or 'Currently offline'. */
+  status?: string
 }
 
 export const projects: Project[] = [
+  {
+    name: 'AI Voice Agent',
+    tagline: 'AI that makes and handles real phone calls',
+    description:
+      'An AI calling agent that places and handles customer calls on its own: confirming orders, managing bookings and running outbound campaigns, with natural back-and-forth conversation instead of rigid IVR menus. Powered by Sarvam AI, Gemini and a GPT voice agent.',
+    stack: ['Sarvam AI', 'Gemini', 'OpenAI'],
+    palette: ['#34d399', '#22d3ee'],
+    kind: 'voice',
+    featured: true,
+    badge: 'Company project',
+    status: 'Not hosted yet',
+  },
+  {
+    name: 'NextRoleAI',
+    tagline: 'Your AI career coach',
+    description:
+      'Practise for interviews with AI-generated questions and instant feedback, then build ATS-friendly resumes, CVs and cover letters, with industry insights to help plan your next move.',
+    stack: ['Next.js', 'Prisma', 'Clerk', 'Gemini'],
+    github: 'https://github.com/RanaJyotika/NextRoleAI',
+    live: 'https://next-role-ai.vercel.app/',
+    palette: ['#60a5fa', '#a78bfa'],
+    kind: 'ai',
+    featured: true,
+    badge: 'University project',
+  },
   {
     name: 'Arika',
     tagline: 'All-in-one growth platform for coders',
@@ -148,13 +178,14 @@ export const projects: Project[] = [
     name: 'Uniport',
     tagline: 'One port for many AI tools',
     description:
-      'Full stack AI SaaS (university team project): chat, code, image, music and video generation in one dashboard, with usage limits, Stripe subscriptions for Pro access and a support chatbot.',
+      'Multiple AI agents in one dashboard: a ChatGPT-style assistant for coding questions plus image, music and video generation, with usage limits, Stripe subscriptions for Pro access and a support chatbot. Built as a team.',
     stack: ['Next.js', 'TypeScript', 'Prisma', 'MySQL', 'Clerk', 'Stripe', 'OpenAI', 'Gemini'],
     github: 'https://github.com/RanaJyotika/Uniport',
-    live: 'https://uniport.vercel.app/',
+    // live: 'https://uniport.vercel.app/', // TODO: uncomment once the deployment is back up
     palette: ['#f472b6', '#a78bfa'],
     kind: 'ai',
-    featured: true,
+    badge: 'University project',
+    status: 'Currently offline',
   },
   {
     name: 'This Portfolio',
@@ -176,6 +207,7 @@ export const projects: Project[] = [
     live: 'https://brainwave-react.vercel.app',
     palette: ['#fb923c', '#f472b6'],
     kind: 'bento',
+    badge: 'University project',
   },
 ]
 
@@ -183,13 +215,6 @@ export type MiniProject = { name: string; description: string; stack: string[]; 
 
 /** Smaller projects shown as compact cards under the main ones. */
 export const otherProjects: MiniProject[] = [
-  {
-    name: 'NextRoleAI',
-    description: 'AI career coach: ATS-friendly resumes, cover letters, mock interviews and industry insights.',
-    stack: ['Next.js', 'Prisma', 'Clerk', 'Gemini'],
-    github: 'https://github.com/RanaJyotika/NextRoleAI',
-    live: 'https://next-role-ai.vercel.app/',
-  },
   {
     name: 'ChitChat',
     description: 'Real-time chat app with JWT auth, online presence and instant messaging.',
